@@ -1,0 +1,35 @@
+openapi: 3.0.3
+info:
+  title: E-Commerce Payment API
+  version: 1.0.0
+paths:
+  /api/payment/process:
+    post:
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [order_id, amount, token]
+              properties:
+                order_id: { type: string }
+                amount: { type: number }
+                token: { type: string }
+      responses:
+        "200":
+          description: Payment processed
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [paid, order_id, amount]
+                properties:
+                  paid: { type: boolean }
+                  order_id: { type: string }
+                  amount: { type: number }
+  /api/payment/refund:
+    post:
+      responses:
+        "200":
+          description: Refund processed

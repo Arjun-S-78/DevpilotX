@@ -1,0 +1,23 @@
+journey:
+  name: Customer Checkout
+  criticality: critical
+  description: End-to-end customer checkout journey across six e-commerce microservices.
+  steps:
+    - name: User Authentication
+      endpoint: /api/auth/login
+      method: POST
+    - name: Product Selection
+      endpoint: /api/products/{product_id}
+      method: GET
+    - name: Inventory Verification
+      endpoint: /api/inventory/check
+      method: POST
+    - name: Payment Processing
+      endpoint: /api/payment/process
+      method: POST
+    - name: Order Creation
+      endpoint: /api/orders/create
+      method: POST
+    - name: Notification
+      endpoint: /api/notifications/send
+      method: POST
